@@ -32,7 +32,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="om-marianne.css?v=20261017h">
   <link rel="stylesheet" href="forslag-b.css">
-  <link rel="stylesheet" href="forslag-f.css?v=1">
+  <link rel="stylesheet" href="forslag-f.css?v=20261212b">
+  <link rel="stylesheet" href="topp.css?v=20261212e">
   <link rel="preload" as="image" href="nye-bilder/22-portrett-sh.webp" fetchpriority="high">
 
   <script>
@@ -50,42 +51,44 @@
     <div class="apning-indre">
       <div class="apning-navn">Marianne Juvik Sæbø</div>
       <span class="apning-ornament"></span>
-      <div class="apning-under">Offisiell nettside</div>
+      <div class="apning-under" data-i18n="forside.apning">Offisiell nettside</div>
     </div>
   </div>
 
-  <a class="hopp" href="#kommende">Hopp til innholdet</a>
+  <a class="hopp" href="#kommende" data-i18n="topp.hopp">Hopp til innholdet</a>
 
-  <!-- Toppfelt: ordmerke til venstre, tynne versaler til høyre -->
+  <!-- Toppfelt: ordmerke til venstre, tynne versaler og språkvelger til høyre (stilen ligger i topp.css) -->
   <header class="topp" id="topp">
     <a class="ordmerke" href="#start">Marianne Juvik Sæbø</a>
 
-    <nav class="hovednav" aria-label="Hovedmeny">
-      <a href="om-marianne.html">Om Marianne</a>
-      <a href="prosjekter.html">Prosjekter</a>
-      <a href="#cd">CD-er</a>
-      <a href="om-marianne.html#video">Videoer</a>
-      <a href="#konserter">Konserter</a>
-      <a href="#booking">Kontakt</a>
+    <nav class="hovednav" aria-label="Hovedmeny" data-i18n-attr="aria-label:topp.hovedmeny">
+      <a href="om-marianne.html" data-i18n="nav.about">Om Marianne</a>
+      <a href="prosjekter.html" data-i18n="nav.projects">Prosjekter</a>
+      <a href="#cd" data-i18n="nav.cds">CD-er</a>
+      <a href="om-marianne.html#video" data-i18n="nav.videos">Videoer</a>
+      <a href="#konserter" data-i18n="nav.concerts">Konserter</a>
+      <a href="#booking" data-i18n="nav.contact">Kontakt</a>
+      <div class="lang-switch" data-lang-switch></div>
     </nav>
 
     <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">
-      <span class="menyknapp-tekst" data-aapen="Lukk" data-lukket="Meny">Meny</span>
+      <span class="menyknapp-tekst" data-aapen="Lukk" data-lukket="Meny" data-i18n-attr="data-aapen:topp.lukk,data-lukket:topp.meny">Meny</span>
       <span class="menyknapp-strek" aria-hidden="true"><i></i><i></i></span>
     </button>
   </header>
 
   <!-- Mobilmeny (fullskjerm) -->
   <div class="meny" id="meny" hidden>
-    <nav class="meny-nav" aria-label="Meny">
-      <a href="om-marianne.html">Om Marianne</a>
-      <a href="prosjekter.html">Prosjekter</a>
-      <a href="#aktuelt">Konsertprogrammer</a>
-      <a href="#cd">CD-er</a>
-      <a href="om-marianne.html#video">Videoer</a>
-      <a href="#konserter">Konserter</a>
-      <a href="#booking">Kontakt</a>
+    <nav class="meny-nav" aria-label="Meny" data-i18n-attr="aria-label:topp.meny">
+      <a href="om-marianne.html" data-i18n="nav.about">Om Marianne</a>
+      <a href="prosjekter.html" data-i18n="nav.projects">Prosjekter</a>
+      <a href="#aktuelt" data-i18n="nav.programs">Konsertprogrammer</a>
+      <a href="#cd" data-i18n="nav.cds">CD-er</a>
+      <a href="om-marianne.html#video" data-i18n="nav.videos">Videoer</a>
+      <a href="#konserter" data-i18n="nav.concerts">Konserter</a>
+      <a href="#booking" data-i18n="nav.contact">Kontakt</a>
     </nav>
+    <div class="meny-sprak" data-lang-switch="rad"></div>
     <div class="meny-bunn">
       <a href="tel:+4795806860">958 06 860</a>
       <a href="mailto:mail@marianne.no">mail@marianne.no</a>
@@ -103,17 +106,17 @@
       </div>
 
       <div class="helt-innhold">
-        <p class="etikett helt-etikett">Sanger · solist · formidler</p>
+        <p class="etikett helt-etikett" data-i18n="hero.kicker">Sanger · solist · formidler</p>
         <h1 class="helt-navn" id="helt-navn"><span>Marianne</span> <span>Juvik Sæbø</span></h1>
 
         <div class="helt-lenker">
-          <a class="lenke-pil" href="#konserter">Konserter og billetter
+          <a class="lenke-pil" href="#konserter"><span data-i18n="forside.billetter">Konserter og billetter</span>
             <svg viewBox="0 0 26 12" width="26" height="12" aria-hidden="true"><path d="M0 6h24M19 1l5 5-5 5" fill="none" stroke="currentColor"/></svg>
           </a>
         </div>
       </div>
 
-      <a class="rull" href="#kommende" aria-label="Rull videre">
+      <a class="rull" href="#kommende" aria-label="Rull videre" data-i18n-attr="aria-label:forside.rull">
         <span aria-hidden="true"></span>
       </a>
     </section>
@@ -262,7 +265,7 @@
       <figure class="sitat-innhold vis">
         <span class="ornament" aria-hidden="true"></span>
         <blockquote>
-          <p>En stemme med kraft og varme. <em>En formidler som får publikum til å lytte.</em></p>
+          <p data-i18n="forside.sitat" data-i18n-html>En stemme med kraft og varme. <em>En formidler som får publikum til å lytte.</em></p>
         </blockquote>
       </figure>
     </section>
@@ -475,73 +478,11 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var rot = document.documentElement;
-      var topp = document.getElementById("topp");
-      var stilleBevegelse = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      /* Toppfeltet får bakgrunn når man har rullet forbi toppen */
-      function oppdaterTopp() {
-        topp.classList.toggle("er-rullet", window.scrollY > 40);
-      }
-      oppdaterTopp();
-      window.addEventListener("scroll", oppdaterTopp, { passive: true });
-
-      /* Mobilmeny */
-      var knapp = document.querySelector(".menyknapp");
-      var knappTekst = knapp.querySelector(".menyknapp-tekst");
-      var meny = document.getElementById("meny");
-
-      function settMeny(aapen) {
-        knapp.setAttribute("aria-expanded", aapen ? "true" : "false");
-        knappTekst.textContent = aapen ? knappTekst.dataset.aapen : knappTekst.dataset.lukket;
-        rot.classList.toggle("meny-aapen", aapen);
-        /* Innholdet bak menyen skal ikke kunne nås med tastaturet mens menyen er åpen */
-        document.querySelectorAll("main, footer").forEach(function (del) { del.inert = aapen; });
-        if (aapen) {
-          meny.hidden = false;
-          requestAnimationFrame(function () { meny.classList.add("er-aapen"); });
-          var forste = meny.querySelector("a");
-          if (forste) { forste.focus({ preventScroll: true }); }
-        } else {
-          meny.classList.remove("er-aapen");
-          setTimeout(function () { if (!meny.classList.contains("er-aapen")) { meny.hidden = true; } }, stilleBevegelse ? 0 : 450);
-        }
-      }
-      knapp.addEventListener("click", function () {
-        settMeny(knapp.getAttribute("aria-expanded") !== "true");
-      });
-      meny.querySelectorAll("a").forEach(function (lenke) {
-        lenke.addEventListener("click", function () { settMeny(false); });
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && knapp.getAttribute("aria-expanded") === "true") {
-          settMeny(false);
-          knapp.focus();
-        }
-      });
-      window.addEventListener("resize", function () {
-        if (window.innerWidth > 1080 && knapp.getAttribute("aria-expanded") === "true") { settMeny(false); }
-      });
-
-      /* Myk inntoning av elementer når de kommer til syne */
-      var synlige = document.querySelectorAll(".vis");
-      if (stilleBevegelse || !("IntersectionObserver" in window)) {
-        synlige.forEach(function (el) { el.classList.add("er-synlig"); });
-      } else {
-        var observator = new IntersectionObserver(function (oppforinger) {
-          oppforinger.forEach(function (o) {
-            if (o.isIntersecting) {
-              o.target.classList.add("er-synlig");
-              observator.unobserve(o.target);
-            }
-          });
-        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
-        synlige.forEach(function (el) { observator.observe(el); });
-      }
-    })();
-  </script>
   <script src="effects.js?v=20261017h"></script>
+  <!-- Toppfeltet, menyen og myk inntoning (felles for alle sidene) -->
+  <script src="meny.js?v=20261212c"></script>
+  <!-- Språkvalg: ordlisten for forsiden og Om Marianne, deretter språkvelgeren -->
+  <script src="lang-om-marianne.js?v=20261212a"></script>
+  <script src="i18n.js?v=20261212b"></script>
 </body>
 </html>

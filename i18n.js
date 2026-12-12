@@ -132,17 +132,23 @@
     document.documentElement.lang = code === config.defaultLanguage ? originalLang : code;
 
     switches.forEach(function (item) {
-      item.flag.innerHTML = FLAGS[code] || "";
-      item.label.textContent = labelFor(code);
+      if (!item.rad) {
+        item.flag.innerHTML = FLAGS[code] || "";
+        item.label.textContent = labelFor(code);
+      }
       item.options.forEach(function (option) {
-        option.setAttribute("aria-selected", option.getAttribute("data-lang") === code ? "true" : "false");
+        var valgt = option.getAttribute("data-lang") === code ? "true" : "false";
+        option.setAttribute(item.rad ? "aria-pressed" : "aria-selected", valgt);
       });
     });
+
+    /* Gi beskjed til resten av siden (f.eks. menyknappen) om at språket er byttet */
+    document.dispatchEvent(new CustomEvent("sprak-endret", { detail: { lang: code } }));
   }
 
   function closeAll(except) {
     switches.forEach(function (item) {
-      if (item !== except) {
+      if (item !== except && !item.rad) {
         item.list.hidden = true;
         item.button.setAttribute("aria-expanded", "false");
       }
@@ -150,6 +156,37 @@
   }
 
   document.querySelectorAll("[data-lang-switch]").forEach(function (holder) {
+    /* data-lang-switch="rad": alle språkene vises som knapper på rad, uten nedtrekksliste (brukes i mobilmenyen) */
+    if (holder.getAttribute("data-lang-switch") === "rad") {
+      var rad = document.createElement("ul");
+      rad.className = "lang-list";
+      holder.setAttribute("role", "group");
+      holder.setAttribute("aria-label", "Språk / Language");
+      var radValg = [];
+      LANGUAGES.forEach(function (language) {
+        if (!isAvailable(language.code)) {
+          return;
+        }
+        var punkt = document.createElement("li");
+        var valg = document.createElement("button");
+        valg.type = "button";
+        valg.className = "lang-option";
+        valg.setAttribute("data-lang", language.code);
+        valg.setAttribute("lang", language.code === "no" ? "nb" : language.code);
+        valg.innerHTML = '<span class="lang-flag">' + FLAGS[language.code] + "</span><span>" + language.label + "</span>";
+        valg.addEventListener("click", function () {
+          store(language.code);
+          apply(language.code);
+        });
+        punkt.appendChild(valg);
+        rad.appendChild(punkt);
+        radValg.push(valg);
+      });
+      holder.appendChild(rad);
+      switches.push({ holder: holder, rad: true, options: radValg });
+      return;
+    }
+
     var button = document.createElement("button");
     button.type = "button";
     button.className = "lang-current";

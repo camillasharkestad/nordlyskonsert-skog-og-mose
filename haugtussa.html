@@ -21,24 +21,24 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="om-marianne.css?v=20261017h">
+  <link rel="stylesheet" href="forslag-b.css">
+  <link rel="stylesheet" href="forslag-f.css?v=20261212b">
+  <link rel="stylesheet" href="undersider.css?v=20261212b">
+  <link rel="stylesheet" href="topp.css?v=20261212e">
+  <meta name="theme-color" content="#08111b">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 
-<body>
-  <header class="site-header">
-    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+<body class="underside">
+  <a class="hopp" href="#innhold" data-i18n="topp.hopp">Hopp til innholdet</a>
 
-    <label for="menu-toggle" class="menu-button" aria-label="Åpne og lukk meny" data-i18n-attr="aria-label:menu.label">
-      <span></span>
-      <span></span>
-      <span></span>
-    </label>
+  <!-- Toppfelt: samme som på forsiden (stilen ligger i topp.css, menyen styres av meny.js) -->
+  <header class="topp" id="topp">
+    <a class="ordmerke" href="index.html">Marianne Juvik Sæbø</a>
 
-    <a href="index.html" class="mobile-logo">Marianne</a>
-    <a href="index.html" class="brand">Marianne Juvik Sæbø</a>
-
-    <nav class="site-nav" aria-label="Hovedmeny">
+    <nav class="hovednav" aria-label="Hovedmeny" data-i18n-attr="aria-label:topp.hovedmeny">
       <a href="om-marianne.html" data-i18n="nav.about">Om Marianne</a>
       <a href="prosjekter.html" data-i18n="nav.projects">Prosjekter</a>
       <a href="index.html#cd" data-i18n="nav.cds">CD-er</a>
@@ -47,9 +47,35 @@
       <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
       <div class="lang-switch" data-lang-switch></div>
     </nav>
+
+    <button class="menyknapp" type="button" aria-expanded="false" aria-controls="meny">
+      <span class="menyknapp-tekst" data-aapen="Lukk" data-lukket="Meny" data-i18n-attr="data-aapen:topp.lukk,data-lukket:topp.meny">Meny</span>
+      <span class="menyknapp-strek" aria-hidden="true"><i></i><i></i></span>
+    </button>
   </header>
 
-  <main>
+  <!-- Meny på mobil og nettbrett (fullskjerm) -->
+  <div class="meny" id="meny" hidden>
+    <nav class="meny-nav" aria-label="Meny" data-i18n-attr="aria-label:topp.meny">
+      <a href="index.html" data-i18n="nav.home">Hjem</a>
+      <a href="om-marianne.html" data-i18n="nav.about">Om Marianne</a>
+      <a href="prosjekter.html" data-i18n="nav.projects">Prosjekter</a>
+      <a href="index.html#aktuelt" data-i18n="nav.programs">Konsertprogrammer</a>
+      <a href="index.html#cd" data-i18n="nav.cds">CD-er</a>
+      <a href="om-marianne.html#video" data-i18n="nav.videos">Videoer</a>
+      <a href="index.html#konserter" data-i18n="nav.concerts">Konserter</a>
+      <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+    <div class="meny-sprak" data-lang-switch="rad"></div>
+    <div class="meny-bunn">
+      <a href="tel:+4795806860">958 06 860</a>
+      <a href="mailto:mail@marianne.no">mail@marianne.no</a>
+      <a href="https://open.spotify.com/artist/4wa090fi4INwSp9NUM6Z8h" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://www.facebook.com/marianneskonserter" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+
+  <main id="innhold">
 <section class="program-hero" aria-labelledby="program-title">
   <div class="wrap program-hero-grid">
     <div class="program-hero-media">
@@ -200,24 +226,10 @@
     </div>
   </footer>
 
-  <script>
-    var menuToggle = document.getElementById("menu-toggle");
-
-    document.querySelectorAll(".site-nav a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        menuToggle.checked = false;
-      });
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        menuToggle.checked = false;
-      }
-    });
-  </script>
   <script src="effects.js?v=20261017h"></script>
-  <script src="lang-program.js?v=20261017h"></script>
-  <script src="i18n.js?v=20261017h"></script>
+  <script src="meny.js?v=20261212c"></script>
+  <script src="lang-program.js?v=20261212a"></script>
+  <script src="i18n.js?v=20261212b"></script>
 
 </body>
 </html>

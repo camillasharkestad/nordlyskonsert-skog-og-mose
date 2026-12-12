@@ -1,0 +1,99 @@
+/* =====================================================================
+   Undersidene (Om Marianne, Prosjekter og konsertprogrammene) i samme
+   midnattsblått og gull som forsiden.
+   Rekkefølge i <head>: om-marianne.css → forslag-b.css → forslag-f.css → undersider.css → topp.css
+   Her ligger bare det forslag-f.css ikke dekker: felt som fortsatt var lyse i den gamle stilen.
+   ===================================================================== */
+
+/* Plass til det faste toppfeltet øverst på siden */
+.underside main { padding-top: 92px; }
+
+/* Bakgrunner som var hvite/rosa */
+.history {
+  background: linear-gradient(180deg, var(--fjord) 0%, var(--natt) 50%, var(--fjord) 100%);
+  border-bottom-color: var(--linje-svak);
+}
+.video-section {
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(26, 67, 102, 0.3), transparent 70%),
+    var(--natt);
+  border-bottom-color: var(--linje-svak);
+}
+.music-section { background: var(--fjord); }
+.program-hero,
+.splash,
+.hero {
+  background:
+    radial-gradient(ellipse 60% 70% at 12% 0%, rgba(26, 67, 102, 0.38), transparent 70%),
+    var(--natt);
+  border-bottom-color: var(--linje-svak);
+}
+.program-others {
+  background: var(--fjord);
+  border-top-color: var(--linje-svak);
+}
+
+/* Bildeflater: mørke mens bildet lastes, og rette hjørner som på forsiden */
+.story-media {
+  background: var(--kull);
+}
+.gallery-item img,
+.album-card img,
+.video-frame,
+.program-card-art,
+.project-media {
+  background: var(--kull);
+}
+.video-frame,
+.story-media,
+.story-media img,
+.gallery-item img,
+.program-hero-media img,
+.program-hero-media .program-card-art {
+  border-radius: 0;
+}
+.project-media { box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.9); }
+
+/* Merkelappen på historiebildene */
+.story-badge {
+  background: rgba(8, 17, 27, 0.82);
+  color: var(--gull-lys);
+  border: 1px solid var(--linje);
+}
+
+/* Avspillingsknappen på videoene: mørk med gull */
+.video-play {
+  background: rgba(8, 17, 27, 0.72);
+  box-shadow:
+    0 0 0 1px var(--gull-svak),
+    0 18px 44px rgba(0, 0, 0, 0.45);
+}
+.video-play::before { border-left-color: var(--gull-lys); }
+.video-card:hover .video-play,
+.video-frame:hover .video-play {
+  background: var(--gull);
+}
+.video-card:hover .video-play::before,
+.video-frame:hover .video-play::before {
+  border-left-color: var(--natt);
+}
+
+/* Skrift som fortsatt var fra den gamle stilen */
+.project-number {
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  color: var(--gull);
+}
+.video-hint {
+  font-family: var(--grotesk);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+}
+
+/* Fakta-boksen og tilbake-lenken på konsertprogrammene */
+.program-facts,
+.program-details aside {
+  background: var(--fjord-lys);
+  border: 1px solid var(--linje);
+  border-radius: 0;
+}

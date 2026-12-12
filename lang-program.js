@@ -4,6 +4,11 @@
 (function () {
   var shared = {
     "en": {
+      "topp.hopp": "Skip to content",
+      "topp.meny": "Menu",
+      "topp.lukk": "Close",
+      "topp.hovedmeny": "Main menu",
+      "nav.programs": "Concert programmes",
       "menu.label": "Open and close menu",
       "nav.about": "About Marianne",
       "nav.music": "Music",
@@ -50,6 +55,11 @@
       "card.alfr": "Beautiful music meets spectacular images of the northern lights and Norwegian nature."
     },
     "de": {
+      "topp.hopp": "Zum Inhalt springen",
+      "topp.meny": "Menü",
+      "topp.lukk": "Schließen",
+      "topp.hovedmeny": "Hauptmenü",
+      "nav.programs": "Konzertprogramme",
       "menu.label": "Menü öffnen und schließen",
       "nav.about": "Über Marianne",
       "nav.music": "Musik",
@@ -96,6 +106,11 @@
       "card.alfr": "Wunderschöne Musik trifft auf spektakuläre Bilder von Nordlichtern und norwegischer Natur."
     },
     "fr": {
+      "topp.hopp": "Aller au contenu",
+      "topp.meny": "Menu",
+      "topp.lukk": "Fermer",
+      "topp.hovedmeny": "Menu principal",
+      "nav.programs": "Programmes de concert",
       "menu.label": "Ouvrir et fermer le menu",
       "nav.about": "À propos de Marianne",
       "nav.music": "Musique",
@@ -142,6 +157,11 @@
       "card.alfr": "Une musique magnifique rencontre des images spectaculaires d'aurores boréales et de nature norvégienne."
     },
     "es": {
+      "topp.hopp": "Saltar al contenido",
+      "topp.meny": "Menú",
+      "topp.lukk": "Cerrar",
+      "topp.hovedmeny": "Menú principal",
+      "nav.programs": "Programas de concierto",
       "menu.label": "Abrir y cerrar el menú",
       "nav.about": "Sobre Marianne",
       "nav.music": "Música",

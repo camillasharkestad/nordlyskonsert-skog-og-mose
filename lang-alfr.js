@@ -4,6 +4,13 @@ window.SITE_I18N = {
   defaultLanguage: "en",
   strings: {
     no: {
+      "topp.hopp": "Hopp til innholdet",
+      "topp.meny": "Meny",
+      "topp.lukk": "Lukk",
+      "topp.hovedmeny": "Hovedmeny",
+      "nav.home": "Hjem",
+      "nav.videos": "Videoer",
+      "nav.programs": "Konsertprogrammer",
       "meta.title": "Marianne Juvik Sæbø | ÁLFR Nordlyskonsert",
       "meta.description": "Offisiell side for Marianne Juvik Sæbøs konserter og prosjekter. Aktuelt nå: ÁLFR, en nordlyskonsert – ny konsert planlegges, dato kommer.",
       "brand.tagline": "Konserter og prosjekter",
@@ -87,6 +94,13 @@ window.SITE_I18N = {
     },
 
     de: {
+      "topp.hopp": "Zum Inhalt springen",
+      "topp.meny": "Menü",
+      "topp.lukk": "Schließen",
+      "topp.hovedmeny": "Hauptmenü",
+      "nav.home": "Startseite",
+      "nav.videos": "Videos",
+      "nav.programs": "Konzertprogramme",
       "meta.title": "Marianne Juvik Sæbø | ÁLFR Nordlichtkonzert",
       "meta.description": "Die offizielle Seite für Konzerte und Projekte von Marianne Juvik Sæbø. Aktuell: ÁLFR, ein Nordlichtkonzert – ein neues Konzert ist in Planung, Termin folgt.",
       "brand.tagline": "Konzerte & Projekte",
@@ -170,6 +184,13 @@ window.SITE_I18N = {
     },
 
     fr: {
+      "topp.hopp": "Aller au contenu",
+      "topp.meny": "Menu",
+      "topp.lukk": "Fermer",
+      "topp.hovedmeny": "Menu principal",
+      "nav.home": "Accueil",
+      "nav.videos": "Vidéos",
+      "nav.programs": "Programmes de concert",
       "meta.title": "Marianne Juvik Sæbø | ÁLFR Concert des aurores boréales",
       "meta.description": "Le site officiel des concerts et projets de Marianne Juvik Sæbø. À l'affiche : ÁLFR, un concert des aurores boréales – un nouveau concert est en préparation, date à venir.",
       "brand.tagline": "Concerts & projets",
@@ -253,6 +274,13 @@ window.SITE_I18N = {
     },
 
     es: {
+      "topp.hopp": "Saltar al contenido",
+      "topp.meny": "Menú",
+      "topp.lukk": "Cerrar",
+      "topp.hovedmeny": "Menú principal",
+      "nav.home": "Inicio",
+      "nav.videos": "Vídeos",
+      "nav.programs": "Programas de concierto",
       "meta.title": "Marianne Juvik Sæbø | ÁLFR Concierto de auroras boreales",
       "meta.description": "La página oficial de los conciertos y proyectos de Marianne Juvik Sæbø. Ahora: ÁLFR, un concierto de auroras boreales – se prepara un nuevo concierto, fecha por anunciar.",
       "brand.tagline": "Conciertos y proyectos",

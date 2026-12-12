@@ -5,29 +5,11 @@
      portrettet øverst er som «Klassisk eleganse» (eksklusiv-2.html)
    · sitatet med fjordbildet er som «Klassisk eleganse»
    · alle bakgrunner er blå/svarte nyanser, skriften er hvit og gull
-   Fila legges ETTER om-marianne.css og forslag-b.css.
+   Fila legges ETTER om-marianne.css og forslag-b.css, og FØR topp.css.
+   Grunnfargene (--natt, --gull osv.) står i topp.css.
    ===================================================================== */
 
 :root {
-  /* Klassisk eleganse */
-  --natt: #08111b;
-  --fjord: #0c1824;
-  --fjord-lys: #122134;
-  --kull: #151d27;
-  --gull: #c8a96e;
-  --gull-lys: #e4cf9f;
-  --gull-svak: rgba(200, 169, 110, 0.45);
-  --linje: rgba(200, 169, 110, 0.26);
-  --linje-svak: rgba(241, 235, 224, 0.10);
-  --elfenben: #f2ece1;
-  --tekst: rgba(242, 236, 225, 0.84);
-  --tekst-svak: rgba(242, 236, 225, 0.66);
-  --serif-vis: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
-  --grotesk: "Jost", "Helvetica Neue", Arial, sans-serif;
-  --side: clamp(20px, 5.2vw, 80px);
-  --maks: 1240px;
-  --myk: cubic-bezier(0.22, 0.61, 0.36, 1);
-
   /* Skog og mose-variablene lagt om til blått og gull */
   --bg: var(--fjord);
   --cream: var(--fjord-lys);
@@ -61,8 +43,6 @@ body {
   color: var(--tekst);
   overflow-x: hidden;
 }
-html.meny-aapen,
-html.meny-aapen body { overflow: hidden; }
 ::selection { background: var(--gull); color: var(--natt); }
 section[id] { scroll-margin-top: 72px; }
 
@@ -80,19 +60,6 @@ h1, h2, h3,
 }
 h2 { font-weight: 300; }
 
-/* Hopp-til-innhold for tastatur */
-.hopp {
-  position: absolute;
-  left: 16px;
-  top: -80px;
-  z-index: 100;
-  padding: 12px 18px;
-  background: var(--gull);
-  color: var(--natt);
-  font-family: var(--grotesk);
-  font-size: 13px;
-}
-.hopp:focus { top: 16px; }
 /* ---------- Typografiske byggeklosser ---------- */
 
 /* Små versaler i grotesk, med gullstrek foran */
@@ -224,169 +191,7 @@ h2 { font-weight: 300; }
 }
 
 
-/* ---------- Toppfelt ---------- */
-.topp {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 26px var(--side);
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.5s var(--myk), padding 0.5s var(--myk), border-color 0.5s var(--myk);
-}
-.topp.er-rullet {
-  padding-top: 14px;
-  padding-bottom: 14px;
-  background: rgba(8, 17, 27, 0.9);
-  border-bottom-color: var(--linje);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
-.ordmerke {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--serif-vis);
-  font-weight: 500;
-  font-size: 15px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--elfenben);
-  white-space: nowrap;
-}
-
-.hovednav {
-  display: flex;
-  align-items: center;
-  gap: clamp(18px, 2.4vw, 42px);
-}
-.hovednav a {
-  position: relative;
-  padding: 14px 0;
-  font-family: var(--grotesk);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--tekst);
-  transition: color 0.35s var(--myk);
-}
-.hovednav a::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  right: 50%;
-  bottom: 8px;
-  height: 1px;
-  background: var(--gull);
-  transition: left 0.45s var(--myk), right 0.45s var(--myk);
-}
-.hovednav a:hover { color: var(--elfenben); }
-.hovednav a:hover::after { left: 0; right: 0.26em; }
-
-/* Menyknapp (vises på smale skjermer) */
-.menyknapp {
-  display: none;
-  align-items: center;
-  gap: 14px;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 0 0 10px;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  font-family: var(--grotesk);
-  font-size: 11px;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--elfenben);
-}
-.menyknapp-strek {
-  position: relative;
-  display: block;
-  width: 28px;
-  height: 9px;
-}
-.menyknapp-strek i {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--gull-lys);
-  transition: transform 0.45s var(--myk), top 0.45s var(--myk);
-}
-.menyknapp-strek i:first-child { top: 0; }
-.menyknapp-strek i:last-child { top: 8px; }
-.menyknapp[aria-expanded="true"] .menyknapp-strek i:first-child { top: 4px; transform: rotate(25deg); }
-.menyknapp[aria-expanded="true"] .menyknapp-strek i:last-child { top: 4px; transform: rotate(-25deg); }
-
-/* Fullskjermsmeny */
-.meny {
-  position: fixed;
-  inset: 0;
-  z-index: 55;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 112px var(--side) 40px;
-  background:
-    radial-gradient(70% 45% at 85% 0%, rgba(58, 150, 128, 0.16), transparent 70%),
-    radial-gradient(60% 40% at 0% 100%, rgba(92, 84, 168, 0.12), transparent 70%),
-    var(--natt);
-  overflow-y: auto;
-  opacity: 0;
-  transition: opacity 0.45s var(--myk);
-}
-.meny.er-aapen { opacity: 1; }
-.meny[hidden] { display: none; }
-
-.meny-nav {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--linje);
-}
-.meny-nav a {
-  display: flex;
-  align-items: center;
-  min-height: 60px;
-  border-bottom: 1px solid var(--linje-svak);
-  font-family: var(--serif-vis);
-  font-weight: 300;
-  font-size: clamp(1.7rem, 7vw, 2.4rem);
-  line-height: 1.1;
-  color: var(--elfenben);
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.6s var(--myk), transform 0.6s var(--myk), color 0.3s;
-}
-.meny.er-aapen .meny-nav a { opacity: 1; transform: none; }
-.meny.er-aapen .meny-nav a:nth-child(2) { transition-delay: 0.04s; }
-.meny.er-aapen .meny-nav a:nth-child(3) { transition-delay: 0.08s; }
-.meny.er-aapen .meny-nav a:nth-child(4) { transition-delay: 0.12s; }
-.meny.er-aapen .meny-nav a:nth-child(5) { transition-delay: 0.16s; }
-.meny.er-aapen .meny-nav a:nth-child(6) { transition-delay: 0.2s; }
-.meny.er-aapen .meny-nav a:nth-child(7) { transition-delay: 0.24s; }
-.meny-nav a:hover { color: var(--gull-lys); }
-
-.meny-bunn {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 28px;
-  padding-top: 36px;
-}
-.meny-bunn a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--grotesk);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: var(--gull-lys);
-}
+/* Toppfeltet, menyen, språkvelgeren og hopp-lenken ligger i topp.css (felles for alle sidene). */
 
 /* ---------- 1 · Helside-portrett ---------- */
 .helt {
@@ -962,18 +767,9 @@ footer {
 .footer-inner a:hover { color: var(--gull-lys); border-color: var(--gull-lys); }
 
 /* =====================================================================
-   Skjermbredder for toppfeltet og åpningsbildet (som Klassisk eleganse)
+   Skjermbredder for åpningsbildet (som Klassisk eleganse)
    ===================================================================== */
-@media (max-width: 1080px) {
-  .hovednav { display: none; }
-  .menyknapp { display: inline-flex; }
-  html:not(.js) .hovednav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
-  html:not(.js) .menyknapp { display: none; }
-}
-
 @media (max-width: 640px) {
-  .topp { padding-top: 16px; padding-bottom: 16px; }
-  .ordmerke { font-size: 12.5px; letter-spacing: 0.22em; }
   .helt::before {
     background:
       linear-gradient(180deg, rgba(8, 17, 27, 0.7) 0%, rgba(8, 17, 27, 0) 18%),
@@ -988,11 +784,6 @@ footer {
   .etikett::before { width: 26px; }
   .sitat { padding: 120px 0; }
   .sitat blockquote p { font-size: clamp(2rem, 9vw, 2.6rem); }
-}
-
-@media (max-width: 360px) {
-  .ordmerke { font-size: 11.5px; letter-spacing: 0.16em; }
-  .menyknapp-tekst { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

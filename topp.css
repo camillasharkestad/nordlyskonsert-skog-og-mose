@@ -1,0 +1,405 @@
+/* =====================================================================
+   Toppfelt, meny og språkvelger – felles for alle sidene på marianne.no
+   Flyttet ut av forslag-f.css 12.12.2026, slik at undersidene og ÁLFR-siden
+   har nøyaktig samme toppfelt som forsiden. Legges SIST, etter sidens andre stilark.
+   ===================================================================== */
+
+:root {
+  /* Klassisk eleganse */
+  --natt: #08111b;
+  --fjord: #0c1824;
+  --fjord-lys: #122134;
+  --kull: #151d27;
+  --gull: #c8a96e;
+  --gull-lys: #e4cf9f;
+  --gull-svak: rgba(200, 169, 110, 0.45);
+  --linje: rgba(200, 169, 110, 0.26);
+  --linje-svak: rgba(241, 235, 224, 0.10);
+  --elfenben: #f2ece1;
+  --tekst: rgba(242, 236, 225, 0.84);
+  --tekst-svak: rgba(242, 236, 225, 0.66);
+  --serif-vis: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --grotesk: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --side: clamp(20px, 5.2vw, 80px);
+  --maks: 1240px;
+  --myk: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html.meny-aapen,
+html.meny-aapen body { overflow: hidden; }
+
+/* Ingen understrek på lenkene i toppfeltet og menyen (noen sider har det som standard) */
+.topp a,
+.meny a { text-decoration: none; }
+
+/* Hopp-til-innhold for tastatur */
+.hopp {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--gull);
+  color: var(--natt);
+  font-family: var(--grotesk);
+  font-size: 13px;
+}
+.hopp:focus { top: 16px; }
+
+/* ---------- Toppfelt ---------- */
+.topp {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px var(--side);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.5s var(--myk), padding 0.5s var(--myk), border-color 0.5s var(--myk);
+}
+.topp.er-rullet {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: rgba(8, 17, 27, 0.9);
+  border-bottom-color: var(--linje);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.ordmerke {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--serif-vis);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--elfenben);
+  white-space: nowrap;
+}
+
+.hovednav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 42px);
+}
+.hovednav a {
+  position: relative;
+  padding: 14px 0;
+  font-family: var(--grotesk);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--tekst);
+  white-space: nowrap;
+  transition: color 0.35s var(--myk);
+}
+.hovednav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 8px;
+  height: 1px;
+  background: var(--gull);
+  transition: left 0.45s var(--myk), right 0.45s var(--myk);
+}
+.hovednav a:hover { color: var(--elfenben); }
+.hovednav a:hover::after { left: 0; right: 0.26em; }
+
+/* Menyknapp (vises på smale skjermer) */
+.menyknapp {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0 0 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--grotesk);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--elfenben);
+}
+.menyknapp-strek {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 9px;
+}
+.menyknapp-strek i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gull-lys);
+  transition: transform 0.45s var(--myk), top 0.45s var(--myk);
+}
+.menyknapp-strek i:first-child { top: 0; }
+.menyknapp-strek i:last-child { top: 8px; }
+.menyknapp[aria-expanded="true"] .menyknapp-strek i:first-child { top: 4px; transform: rotate(25deg); }
+.menyknapp[aria-expanded="true"] .menyknapp-strek i:last-child { top: 4px; transform: rotate(-25deg); }
+
+/* Fullskjermsmeny */
+.meny {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 112px var(--side) 40px;
+  background:
+    radial-gradient(70% 45% at 85% 0%, rgba(58, 150, 128, 0.16), transparent 70%),
+    radial-gradient(60% 40% at 0% 100%, rgba(92, 84, 168, 0.12), transparent 70%),
+    var(--natt);
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 0.45s var(--myk);
+}
+.meny.er-aapen { opacity: 1; }
+.meny[hidden] { display: none; }
+
+.meny-nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--linje);
+}
+.meny-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  border-bottom: 1px solid var(--linje-svak);
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--elfenben);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--myk), transform 0.6s var(--myk), color 0.3s;
+}
+.meny.er-aapen .meny-nav a { opacity: 1; transform: none; }
+.meny.er-aapen .meny-nav a:nth-child(2) { transition-delay: 0.04s; }
+.meny.er-aapen .meny-nav a:nth-child(3) { transition-delay: 0.08s; }
+.meny.er-aapen .meny-nav a:nth-child(4) { transition-delay: 0.12s; }
+.meny.er-aapen .meny-nav a:nth-child(5) { transition-delay: 0.16s; }
+.meny.er-aapen .meny-nav a:nth-child(6) { transition-delay: 0.2s; }
+.meny.er-aapen .meny-nav a:nth-child(7) { transition-delay: 0.24s; }
+.meny.er-aapen .meny-nav a:nth-child(8) { transition-delay: 0.28s; }
+.meny-nav a:hover { color: var(--gull-lys); }
+
+/* Siden man står på: gullstrek under i toppfeltet, gull i menyen */
+.hovednav a[aria-current="page"] { color: var(--elfenben); }
+.hovednav a[aria-current="page"]::after { left: 0; right: 0.26em; }
+.meny-nav a[aria-current="page"] { color: var(--gull-lys); }
+
+.meny-bunn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding-top: 36px;
+}
+.meny-bunn a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--grotesk);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gull-lys);
+}
+
+/* ---------- Språkvelger ----------
+   Knappen og listen lages av i18n.js i alle elementer med data-lang-switch.
+   · I toppfeltet (PC): flagg + språknavn, nedtrekksliste i gull og midnattsblått.
+   · I menyen (mobil og nettbrett): alle språkene vises som en rad (data-lang-switch="rad").
+   Reglene er knyttet til .topp og .meny, så de går foran de gamle reglene i om-marianne.css og style.css. */
+.topp .lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border: 0;
+}
+.hovednav .lang-switch::before {
+  content: "";
+  width: 1px;
+  height: 14px;
+  margin-right: clamp(14px, 1.8vw, 28px);
+  background: var(--gull-svak);
+}
+.topp .lang-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-family: var(--grotesk);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--tekst);
+  cursor: pointer;
+  transition: color 0.35s var(--myk);
+}
+.topp .lang-current:hover,
+.topp .lang-current[aria-expanded="true"] { color: var(--elfenben); }
+.topp .lang-current:focus-visible,
+.topp .lang-option:focus-visible,
+.meny .lang-option:focus-visible {
+  outline: 1px solid var(--gull);
+  outline-offset: 3px;
+}
+.topp .lang-flag,
+.meny .lang-flag {
+  display: inline-flex;
+  flex: none;
+  width: 18px;
+  height: 13px;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(242, 236, 225, 0.22);
+}
+.topp .lang-flag svg,
+.meny .lang-flag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.topp .lang-label { display: inline; }
+.topp .lang-chevron {
+  width: 6px;
+  height: 6px;
+  margin: 0 0 0 2px;
+  border-right: 1px solid var(--gull);
+  border-bottom: 1px solid var(--gull);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.35s var(--myk);
+}
+.topp .lang-current[aria-expanded="true"] .lang-chevron { transform: translateY(1px) rotate(-135deg); }
+
+.topp .lang-list {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  left: auto;
+  min-width: 200px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  background: var(--natt);
+  border: 1px solid var(--linje);
+  border-radius: 0;
+  box-shadow: 0 28px 50px -24px rgba(0, 0, 0, 0.85);
+  z-index: 70;
+}
+.topp .lang-list[hidden] { display: none; }
+.topp .lang-option,
+.meny .lang-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--grotesk);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  text-align: left;
+  color: var(--tekst);
+  cursor: pointer;
+  transition: background-color 0.3s var(--myk), color 0.3s var(--myk);
+}
+.topp .lang-option:hover,
+.topp .lang-option:focus-visible,
+.meny .lang-option:hover {
+  background: rgba(200, 169, 110, 0.1);
+  color: var(--elfenben);
+}
+.topp .lang-option[aria-selected="true"] {
+  color: var(--gull-lys);
+  box-shadow: inset 2px 0 0 var(--gull);
+}
+
+/* I fullskjermsmenyen: alle språkene på rad, det valgte i gull */
+.meny-sprak {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 30px;
+}
+.meny-sprak .lang-list {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.meny .lang-option {
+  width: auto;
+  padding: 0 16px;
+  border: 1px solid var(--linje-svak);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+}
+.meny .lang-option[aria-pressed="true"] {
+  border-color: var(--gull);
+  color: var(--gull-lys);
+}
+
+/* Til og med 1320 piksler er det trangt i menylinjen: da vises bare flagget (under 1180 er menylinjen skjult uansett) */
+@media (max-width: 1320px) {
+  .hovednav { gap: clamp(16px, 1.9vw, 28px); }
+  .topp .lang-current .lang-label { display: none; }
+}
+
+/* ---------- Smale skjermer ---------- */
+/* Under 1180 piksler (nettbrett, mobil og smale PC-vinduer): menyknapp i stedet for menylinje */
+@media (max-width: 1180px) {
+  .hovednav { display: none; }
+  .menyknapp { display: inline-flex; }
+  html:not(.js) .hovednav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  html:not(.js) .menyknapp { display: none; }
+}
+
+@media (max-width: 640px) {
+  .topp { padding-top: 16px; padding-bottom: 16px; }
+  .ordmerke { font-size: 12.5px; letter-spacing: 0.22em; }
+}
+
+@media (max-width: 360px) {
+  .ordmerke { font-size: 11.5px; letter-spacing: 0.16em; }
+  .menyknapp-tekst { display: none; }
+}

@@ -1,0 +1,426 @@
+/* =====================================================================
+   ÁLFR-siden i samme midnattsblått og gull som resten av marianne.no
+   Legges ETTER style.css og FØR topp.css. style.css er urørt: her overstyres
+   farger, skrift, runde hjørner og lilla/grønne glød.
+   Nordlysbildene beholdes – de er konsertens kjennetegn.
+   ===================================================================== */
+
+/* Fargene i style.css lagt om til blått og gull (grunnfargene står i topp.css) */
+:root {
+  --dark: var(--natt);
+  --midnight: var(--fjord);
+  --deep-blue: var(--natt);
+  --violet: var(--gull);
+  --purple: var(--gull);
+  --violet-deep: var(--natt);
+  --violet-soft: rgba(200, 169, 110, 0.3);
+  --green: var(--gull-lys);
+  --green-deep: var(--gull);
+  --pink: var(--gull-lys);
+  --ice: var(--elfenben);
+  --white: var(--elfenben);
+  --muted-white: var(--tekst);
+  --line: var(--linje);
+  --glass: rgba(8, 17, 27, 0.78);
+  --about-light: var(--fjord);
+  --about-light-2: var(--fjord);
+  --about-light-3: var(--natt);
+  --about-text: var(--elfenben);
+  --about-muted: var(--tekst);
+  --light-line: var(--linje);
+  --light-shadow: rgba(0, 0, 0, 0.4);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--grotesk);
+  font-weight: 400;
+  color: var(--tekst);
+  background: var(--fjord);
+  overflow-x: hidden;
+}
+::selection { background: var(--gull); color: var(--natt); }
+section[id] { scroll-margin-top: 72px; }
+
+/* ---------- Skrift ---------- */
+h1,
+.hero h1 {
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--elfenben);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+}
+
+.eyebrow,
+.section-kicker,
+.hero-subtitle,
+.about-copy .section-kicker,
+.concerts .section-kicker,
+.booking .section-kicker,
+.intro .section-kicker,
+.story-copy .section-kicker {
+  font-family: var(--grotesk);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gull);
+  opacity: 1;
+}
+.hero-subtitle { color: var(--gull-lys); font-size: 12px; }
+
+.intro h2,
+.video-copy h2,
+.story-copy h2,
+.about-copy h2,
+.concerts h2,
+.listen-copy h2,
+.alfr-gallery-head h2,
+.atmosphere-card h2,
+.atmosphere-card #atmosphere-title,
+.booking h2 {
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0 !important;
+  line-height: 1.08;
+  color: var(--elfenben);
+}
+
+.event-info h3 {
+  font-family: var(--grotesk);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--elfenben);
+}
+
+.hero-description,
+.intro p,
+.video-copy p,
+.story-copy p,
+.about-copy p,
+.concerts p,
+.listen-copy p:not(.section-kicker),
+.atmosphere-card p,
+.booking-card p,
+.event-info p {
+  font-weight: 400;
+  color: var(--tekst);
+}
+.hero-description { color: var(--tekst); }
+
+.event-meta dt {
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  color: var(--gull);
+}
+.event-meta dd {
+  font-weight: 400;
+  color: var(--elfenben);
+}
+
+/* ---------- Knapper og lenker ---------- */
+.button,
+.about .button.button-compact,
+.about-actions .button {
+  border: 1px solid var(--gull-svak);
+  border-radius: 0;
+  background: transparent;
+  color: var(--elfenben);
+  font-family: var(--grotesk);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  box-shadow: none;
+}
+.button:hover,
+.about .button.button-compact:hover,
+.about-actions .button:hover {
+  background: var(--gull-lys);
+  border-color: var(--gull-lys);
+  color: var(--natt);
+  box-shadow: none;
+}
+/* Hovedknappene er fylt gull, som på forsiden */
+.hero-actions .button,
+.booking-card .button,
+.alfr-final-actions .button {
+  background: var(--gull) !important;
+  border-color: var(--gull) !important;
+  color: var(--natt) !important;
+}
+.hero-actions .button:hover,
+.booking-card .button:hover,
+.alfr-final-actions .button:hover {
+  background: var(--gull-lys) !important;
+  border-color: var(--gull-lys) !important;
+}
+
+.text-link,
+.event-link,
+.site-footer a,
+.alfr-final-actions .text-link {
+  text-decoration: none;
+  font-family: var(--grotesk);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--elfenben);
+  opacity: 1;
+  border-bottom: 1px solid var(--gull-svak);
+}
+.text-link:hover,
+.event-link:hover,
+.site-footer a:hover { color: var(--gull-lys); border-color: var(--gull-lys); }
+
+/* ---------- Åpningsbildet ---------- */
+.hero-overlay {
+  background: linear-gradient(to bottom, rgba(8, 17, 27, 0.05), rgba(8, 17, 27, 0.35));
+}
+.hero-panel {
+  background: linear-gradient(180deg, rgba(8, 17, 27, 0.86), rgba(8, 17, 27, 0.94));
+  border-radius: 0;
+  box-shadow: none;
+}
+@media (min-width: 901px) {
+  .hero {
+    background:
+      linear-gradient(to right, rgba(8, 17, 27, 0.86) 0%, rgba(8, 17, 27, 0.55) 34%, rgba(8, 17, 27, 0) 62%),
+      var(--hero-img);
+    background-size: cover;
+    background-position: center;
+  }
+  .hero-panel { background: none; }
+}
+@media (max-width: 900px) {
+  .hero::before {
+    background:
+      linear-gradient(to bottom, rgba(8, 17, 27, 0.02) 0%, rgba(8, 17, 27, 0) 45%, rgba(8, 17, 27, 0.8) 76%, var(--natt) 92%),
+      var(--hero-img);
+    background-size: cover;
+    background-position: center top;
+  }
+  .hero-panel { background: none; }
+}
+
+/* ---------- Flatene ---------- */
+.video-section,
+.listen-section {
+  border: 1px solid var(--linje-svak);
+  border-radius: 0;
+  background: var(--fjord-lys);
+  box-shadow: none;
+}
+.video-frame,
+.video-frame-cover,
+.video-poster,
+.story-image,
+.about-image,
+.alfr-gallery-grid img {
+  border-radius: 0;
+}
+.video-frame,
+.story-image,
+.about-image,
+.alfr-gallery-grid img {
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.9);
+}
+.video-poster-overlay {
+  background: linear-gradient(to bottom, rgba(8, 17, 27, 0.05), rgba(8, 17, 27, 0.5));
+}
+.video-play-button {
+  border: 1px solid var(--gull-svak);
+  background: rgba(8, 17, 27, 0.62);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+.video-poster:hover .video-play-button { background: var(--gull); border-color: var(--gull); }
+.video-play-button span { border-left-color: var(--elfenben); }
+.video-poster:hover .video-play-button span { border-left-color: var(--natt); }
+.alfr-gallery-grid figcaption,
+.listen-credit { color: var(--tekst-svak); }
+
+/* Om Marianne */
+.about {
+  background: var(--natt);
+  border-top: 1px solid var(--linje-svak);
+}
+
+/* Konsertlisten */
+.concerts {
+  color: var(--tekst);
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(26, 67, 102, 0.3), transparent 70%),
+    var(--fjord);
+  border-bottom: 1px solid var(--linje-svak);
+  box-shadow: none;
+}
+.event-item,
+.event-item-featured,
+.event-item-muted {
+  border: 1px solid var(--linje);
+  border-radius: 0;
+  background: var(--fjord-lys);
+  box-shadow: none;
+}
+.event-date-box,
+.event-date-box-empty {
+  border: 1px solid var(--linje);
+  border-radius: 0;
+  background: var(--natt);
+  color: var(--elfenben);
+}
+.event-date-box span {
+  font-family: var(--serif-vis);
+  font-weight: 400;
+}
+.event-date-box small,
+.event-date-box-empty small {
+  font-family: var(--grotesk);
+  font-weight: 400;
+  color: var(--gull);
+}
+.concerts .event-type { color: var(--gull) !important; }
+
+/* Stemningsbildet nederst */
+.atmosphere {
+  background:
+    linear-gradient(to right, rgba(8, 17, 27, 0.88), rgba(8, 17, 27, 0.3)),
+    var(--forest-img);
+  background-size: cover;
+  background-position: center;
+}
+.atmosphere-card {
+  border: 1px solid var(--linje);
+  border-radius: 0 !important;
+  background: rgba(8, 17, 27, 0.78) !important;
+  box-shadow: none;
+}
+@media (max-width: 700px) {
+  .atmosphere {
+    background:
+      linear-gradient(to bottom, rgba(8, 17, 27, 0.1), rgba(8, 17, 27, 0.9)),
+      var(--forest-img);
+    background-size: cover;
+    background-position: center;
+  }
+}
+
+/* Kontakt */
+.booking {
+  border: 1px solid var(--linje);
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(26, 67, 102, 0.35), transparent 45%),
+    linear-gradient(180deg, var(--fjord) 0%, var(--natt) 100%);
+}
+.booking-card {
+  border: 1px solid var(--linje);
+  border-radius: 0;
+  background: rgba(18, 33, 52, 0.7);
+  box-shadow: none;
+}
+
+/* Bunn, som på de andre sidene */
+.site-footer {
+  background: #050b12;
+  border-top: 1px solid var(--linje);
+  color: var(--tekst-svak);
+}
+
+/* ---------- Konsertlisten og kontakt (#concerts) ----------
+   alfr.html har en egen <style> inne i konsertdelen (beige og brunt). Den står etter
+   denne fila i dokumentet, så reglene her har .alfr-side foran for å gå foran den. */
+.alfr-side #concerts {
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 0%, rgba(26, 67, 102, 0.3), transparent 70%),
+    var(--natt);
+  border-top: 1px solid var(--linje-svak);
+}
+.alfr-side #concerts .concerts-heading h2,
+.alfr-side #concerts .concert-contact-heading h2 {
+  font-family: var(--serif-vis);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 300;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--elfenben);
+}
+.alfr-side #concerts .concerts-heading h2 span {
+  font-family: var(--grotesk);
+  font-weight: 400;
+  color: var(--gull);
+}
+.alfr-side #concerts .event-date-box {
+  border-right-color: var(--linje);
+  background: transparent;
+  color: var(--elfenben);
+}
+.alfr-side #concerts .event-date-box span {
+  font-family: var(--serif-vis);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--elfenben);
+}
+.alfr-side #concerts .event-date-box small {
+  font-family: var(--grotesk);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gull);
+}
+.alfr-side #concerts .event-info h3 {
+  font-family: var(--grotesk);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--elfenben);
+}
+.alfr-side #concerts .event-info p { color: var(--tekst-svak); }
+.alfr-side #concerts .event-link {
+  border-bottom: 1px solid var(--gull-svak);
+  font-family: var(--grotesk);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  color: var(--elfenben);
+}
+.alfr-side #concerts .event-link:hover { color: var(--gull-lys); border-color: var(--gull-lys); }
+
+.alfr-side #concerts .concert-contact { border-top-color: var(--linje); }
+.alfr-side #concerts .concert-contact-heading p { color: var(--tekst-svak); }
+.alfr-side #concerts .concert-contact-card { color: var(--tekst); }
+.alfr-side #concerts .contact-label,
+.alfr-side #concerts .contact-line strong {
+  font-family: var(--grotesk);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  color: var(--gull);
+}
+.alfr-side #concerts .concert-contact-card h3 {
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  letter-spacing: 0;
+  color: var(--elfenben);
+}
+.alfr-side #concerts .concert-contact-card p { color: var(--tekst); }
+.alfr-side #concerts .contact-lines { border-top-color: var(--linje-svak); }
+.alfr-side #concerts .contact-line a,
+.alfr-side #concerts .contact-line span {
+  font-family: var(--serif-vis);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--elfenben);
+}
+.alfr-side #concerts .contact-line a:hover { color: var(--gull-lys); }
+
+/* Stemningsbildet: også her står det en egen <style> i alfr.html */
+.alfr-side .atmosphere .section-kicker { color: var(--gull); }
+.alfr-side .atmosphere-card h2 { color: var(--elfenben); }
+.alfr-side .alfr-final-actions .text-link { color: var(--elfenben); }
+
+/* Alle små overskrifter (etiketter) like store og i gull, også der style.css har egne størrelser */
+.alfr-side .eyebrow,
+.alfr-side .section-kicker,
+.alfr-side .atmosphere .section-kicker {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  color: var(--gull);
+  opacity: 1;
+}

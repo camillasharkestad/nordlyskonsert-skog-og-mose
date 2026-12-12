@@ -4,6 +4,15 @@ window.SITE_I18N = {
   defaultLanguage: "no",
   strings: {
     en: {
+      "topp.hopp": "Skip to content",
+      "topp.meny": "Menu",
+      "topp.lukk": "Close",
+      "topp.hovedmeny": "Main menu",
+      "nav.programs": "Concert programmes",
+      "forside.apning": "Official website",
+      "forside.billetter": "Concerts and tickets",
+      "forside.rull": "Scroll down",
+      "forside.sitat": "A voice with power and warmth. <em>A performer who makes the audience listen.</em>",
       "meta.title": "Marianne Juvik Sæbø | Singer and soloist",
       "meta.description": "About Marianne Juvik Sæbø – singer, soloist and performer. Book Marianne for concerts, ceremonies, weddings, memorial services, festivals and formal events.",
       "menu.label": "Open and close menu",
@@ -169,6 +178,15 @@ window.SITE_I18N = {
     },
 
     de: {
+      "topp.hopp": "Zum Inhalt springen",
+      "topp.meny": "Menü",
+      "topp.lukk": "Schließen",
+      "topp.hovedmeny": "Hauptmenü",
+      "nav.programs": "Konzertprogramme",
+      "forside.apning": "Offizielle Website",
+      "forside.billetter": "Konzerte und Tickets",
+      "forside.rull": "Nach unten scrollen",
+      "forside.sitat": "Eine Stimme mit Kraft und Wärme. <em>Eine Künstlerin, die ihr Publikum zum Zuhören bringt.</em>",
       "meta.title": "Marianne Juvik Sæbø | Sängerin und Solistin",
       "meta.description": "Über Marianne Juvik Sæbø – Sängerin, Solistin und Interpretin. Buchen Sie Marianne für Konzerte, Zeremonien, Hochzeiten, Gedenkfeiern, Festivals und feierliche Anlässe.",
       "menu.label": "Menü öffnen und schließen",
@@ -334,6 +352,15 @@ window.SITE_I18N = {
     },
 
     fr: {
+      "topp.hopp": "Aller au contenu",
+      "topp.meny": "Menu",
+      "topp.lukk": "Fermer",
+      "topp.hovedmeny": "Menu principal",
+      "nav.programs": "Programmes de concert",
+      "forside.apning": "Site officiel",
+      "forside.billetter": "Concerts et billets",
+      "forside.rull": "Faire défiler",
+      "forside.sitat": "Une voix puissante et chaleureuse. <em>Une interprète qui fait écouter le public.</em>",
       "meta.title": "Marianne Juvik Sæbø | Chanteuse et soliste",
       "meta.description": "À propos de Marianne Juvik Sæbø – chanteuse, soliste et interprète. Réservez Marianne pour des concerts, cérémonies, mariages, commémorations, festivals et événements solennels.",
       "menu.label": "Ouvrir et fermer le menu",
@@ -499,6 +526,15 @@ window.SITE_I18N = {
     },
 
     es: {
+      "topp.hopp": "Saltar al contenido",
+      "topp.meny": "Menú",
+      "topp.lukk": "Cerrar",
+      "topp.hovedmeny": "Menú principal",
+      "nav.programs": "Programas de concierto",
+      "forside.apning": "Sitio web oficial",
+      "forside.billetter": "Conciertos y entradas",
+      "forside.rull": "Desplazarse hacia abajo",
+      "forside.sitat": "Una voz con fuerza y calidez. <em>Una intérprete que hace escuchar al público.</em>",
       "meta.title": "Marianne Juvik Sæbø | Cantante y solista",
       "meta.description": "Sobre Marianne Juvik Sæbø: cantante, solista e intérprete. Contrata a Marianne para conciertos, ceremonias, bodas, homenajes, festivales y actos solemnes.",
       "menu.label": "Abrir y cerrar el menú",
