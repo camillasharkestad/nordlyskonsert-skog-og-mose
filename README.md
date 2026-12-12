@@ -29,4 +29,5 @@ Hentet ut fra designforslagene i `nordlyskonsert-forslag-3` (forslag C, `index-b
 - `home/`, `contact/`, `author/`, `category/`, `prosjekter/`, `alfr-i-kipo-pa-askoy-lordag-19-sep/` – videresendinger
   fra adressene på den gamle WordPress-siden (før desember 2026) til de nye sidene
 - `sitemap.xml` + `robots.txt` – liste over sidene til Google. Ny side = ny linje i `sitemap.xml`; oppdater `lastmod` ved større endringer
+- `google29b66dfcefa32297.html` – bekrefter eierskapet i Google Search Console. Må ikke slettes
 - `CNAME` – kobler siden til marianne.no
