@@ -1,0 +1,5 @@
+# Alle søkemotorer kan lese hele siden.
+User-agent: *
+Allow: /
+
+Sitemap: https://marianne.no/sitemap.xml
