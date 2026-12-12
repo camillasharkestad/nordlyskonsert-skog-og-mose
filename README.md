@@ -21,6 +21,8 @@ Hentet ut fra designforslagene i `nordlyskonsert-forslag-3` (forslag C, `index-b
 - `i18n.js`, `lang-*.js` – språkvalg (norsk, engelsk, tysk, fransk, spansk). Språkvelgeren står i menyen på alle sidene,
   og valget huskes fra side til side. ÁLFR-siden har engelsk som standard, de andre norsk.
 - `effects.js` – små animasjoner
+- Besøksstatistikk: Umami Cloud (umami.is, EU, uten informasjonskapsler). Koden står nederst i `<head>` på alle sidene
+  og teller bare på marianne.no (`data-domains`), ikke ved lokal testing. Nye sider må få samme linje.
 - Etter en endring i en CSS- eller JS-fil: bytt `?v=...` bak filnavnet i HTML-filene, så besøkende får den nye utgaven
 - `images/`, `nye-bilder/`, `media/` – bilder, lyd og video
 - `404.html` – «Fant ikke siden» (vises for alle adresser som ikke finnes; bruker derfor absolutte stier)
