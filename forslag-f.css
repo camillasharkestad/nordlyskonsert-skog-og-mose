@@ -1,0 +1,1004 @@
+/* =====================================================================
+   Forslag F – «Skog og mose» i midnattsblått og gull
+   Innhold og oppsett som «Skog og mose» (index-b.html), men:
+   · åpningen (navn + «Offisiell nettside»), toppfeltet og det svart-hvite
+     portrettet øverst er som «Klassisk eleganse» (eksklusiv-2.html)
+   · sitatet med fjordbildet er som «Klassisk eleganse»
+   · alle bakgrunner er blå/svarte nyanser, skriften er hvit og gull
+   Fila legges ETTER om-marianne.css og forslag-b.css.
+   ===================================================================== */
+
+:root {
+  /* Klassisk eleganse */
+  --natt: #08111b;
+  --fjord: #0c1824;
+  --fjord-lys: #122134;
+  --kull: #151d27;
+  --gull: #c8a96e;
+  --gull-lys: #e4cf9f;
+  --gull-svak: rgba(200, 169, 110, 0.45);
+  --linje: rgba(200, 169, 110, 0.26);
+  --linje-svak: rgba(241, 235, 224, 0.10);
+  --elfenben: #f2ece1;
+  --tekst: rgba(242, 236, 225, 0.84);
+  --tekst-svak: rgba(242, 236, 225, 0.66);
+  --serif-vis: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
+  --grotesk: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --side: clamp(20px, 5.2vw, 80px);
+  --maks: 1240px;
+  --myk: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Skog og mose-variablene lagt om til blått og gull */
+  --bg: var(--fjord);
+  --cream: var(--fjord-lys);
+  --white: var(--elfenben);
+  --rose: var(--gull);
+  --rose-light: var(--gull-lys);
+  --brown: var(--elfenben);
+  --brown-soft: var(--tekst);
+  --text: var(--tekst);
+  --muted: var(--tekst-svak);
+  --line: var(--linje);
+  --spruce: var(--elfenben);
+  --spruce-deep: var(--natt);
+  --moss: var(--gull);
+  --moss-soft: var(--gull);
+  --lichen: var(--gull-lys);
+  --bark: var(--tekst-svak);
+  --birch: var(--natt);
+  --sand: var(--natt);
+  --sand-deep: #050b12;
+  --on-dark: var(--natt);
+  --serif: var(--serif-vis);
+  --sans: var(--grotesk);
+  --shadow-soft: 0 24px 46px -28px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 32px 60px -30px rgba(0, 0, 0, 0.85);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--fjord);
+  color: var(--tekst);
+  overflow-x: hidden;
+}
+html.meny-aapen,
+html.meny-aapen body { overflow: hidden; }
+::selection { background: var(--gull); color: var(--natt); }
+section[id] { scroll-margin-top: 72px; }
+
+/* Overskrifter: klassisk serif i elfenben */
+h1, h2, h3,
+.concerts-heading h2,
+.contact-side h2,
+.contact-main h3,
+.upcoming-title,
+.upcoming-card h3,
+.program-card-title {
+  font-family: var(--serif-vis);
+  font-variation-settings: normal;
+  color: var(--elfenben);
+}
+h2 { font-weight: 300; }
+
+/* Hopp-til-innhold for tastatur */
+.hopp {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--gull);
+  color: var(--natt);
+  font-family: var(--grotesk);
+  font-size: 13px;
+}
+.hopp:focus { top: 16px; }
+/* ---------- Typografiske byggeklosser ---------- */
+
+/* Små versaler i grotesk, med gullstrek foran */
+.etikett {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 26px;
+  font-family: var(--grotesk);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gull);
+}
+.etikett::before {
+  content: "";
+  width: 38px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.tittel {
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 4.8vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  margin-bottom: 28px;
+}
+
+.seksjon-ingress {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--tekst);
+  max-width: 34em;
+}
+
+.haarlinje {
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 8px 0 38px;
+  background: var(--gull);
+}
+
+/* Liten rombe mellom to hårlinjer */
+.ornament {
+  position: relative;
+  display: block;
+  width: 180px;
+  height: 9px;
+  margin: 0 auto 44px;
+}
+.ornament::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gull-svak) 30%, var(--gull-svak) 70%, transparent);
+}
+.ornament::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gull);
+  background: var(--natt);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* ---------- Knapper og lenker ---------- */
+.knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 30px;
+  border: 1px solid var(--gull-svak);
+  font-family: var(--grotesk);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--elfenben);
+  background: transparent;
+  transition: background-color 0.45s var(--myk), color 0.45s var(--myk), border-color 0.45s var(--myk);
+}
+.knapp:hover {
+  background: var(--gull);
+  border-color: var(--gull);
+  color: var(--natt);
+}
+.knapp-gull {
+  border-color: var(--gull);
+  color: var(--gull-lys);
+}
+
+.lenke-pil {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  font-family: var(--grotesk);
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--elfenben);
+}
+.lenke-pil svg {
+  flex: none;
+  color: var(--gull);
+  transition: transform 0.45s var(--myk);
+}
+.lenke-pil:hover svg { transform: translateX(6px); }
+
+.lenkerad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 36px;
+  margin-top: 44px;
+}
+
+
+/* ---------- Toppfelt ---------- */
+.topp {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px var(--side);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.5s var(--myk), padding 0.5s var(--myk), border-color 0.5s var(--myk);
+}
+.topp.er-rullet {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  background: rgba(8, 17, 27, 0.9);
+  border-bottom-color: var(--linje);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.ordmerke {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--serif-vis);
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--elfenben);
+  white-space: nowrap;
+}
+
+.hovednav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 42px);
+}
+.hovednav a {
+  position: relative;
+  padding: 14px 0;
+  font-family: var(--grotesk);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--tekst);
+  transition: color 0.35s var(--myk);
+}
+.hovednav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  right: 50%;
+  bottom: 8px;
+  height: 1px;
+  background: var(--gull);
+  transition: left 0.45s var(--myk), right 0.45s var(--myk);
+}
+.hovednav a:hover { color: var(--elfenben); }
+.hovednav a:hover::after { left: 0; right: 0.26em; }
+
+/* Menyknapp (vises på smale skjermer) */
+.menyknapp {
+  display: none;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 0 0 10px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--grotesk);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--elfenben);
+}
+.menyknapp-strek {
+  position: relative;
+  display: block;
+  width: 28px;
+  height: 9px;
+}
+.menyknapp-strek i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gull-lys);
+  transition: transform 0.45s var(--myk), top 0.45s var(--myk);
+}
+.menyknapp-strek i:first-child { top: 0; }
+.menyknapp-strek i:last-child { top: 8px; }
+.menyknapp[aria-expanded="true"] .menyknapp-strek i:first-child { top: 4px; transform: rotate(25deg); }
+.menyknapp[aria-expanded="true"] .menyknapp-strek i:last-child { top: 4px; transform: rotate(-25deg); }
+
+/* Fullskjermsmeny */
+.meny {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 112px var(--side) 40px;
+  background:
+    radial-gradient(70% 45% at 85% 0%, rgba(58, 150, 128, 0.16), transparent 70%),
+    radial-gradient(60% 40% at 0% 100%, rgba(92, 84, 168, 0.12), transparent 70%),
+    var(--natt);
+  overflow-y: auto;
+  opacity: 0;
+  transition: opacity 0.45s var(--myk);
+}
+.meny.er-aapen { opacity: 1; }
+.meny[hidden] { display: none; }
+
+.meny-nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--linje);
+}
+.meny-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 60px;
+  border-bottom: 1px solid var(--linje-svak);
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  font-size: clamp(1.7rem, 7vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--elfenben);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--myk), transform 0.6s var(--myk), color 0.3s;
+}
+.meny.er-aapen .meny-nav a { opacity: 1; transform: none; }
+.meny.er-aapen .meny-nav a:nth-child(2) { transition-delay: 0.04s; }
+.meny.er-aapen .meny-nav a:nth-child(3) { transition-delay: 0.08s; }
+.meny.er-aapen .meny-nav a:nth-child(4) { transition-delay: 0.12s; }
+.meny.er-aapen .meny-nav a:nth-child(5) { transition-delay: 0.16s; }
+.meny.er-aapen .meny-nav a:nth-child(6) { transition-delay: 0.2s; }
+.meny.er-aapen .meny-nav a:nth-child(7) { transition-delay: 0.24s; }
+.meny-nav a:hover { color: var(--gull-lys); }
+
+.meny-bunn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  padding-top: 36px;
+}
+.meny-bunn a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--grotesk);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--gull-lys);
+}
+
+/* ---------- 1 · Helside-portrett ---------- */
+.helt {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--natt);
+  isolation: isolate;
+}
+
+.helt-bilde {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.helt-bilde img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 72% 22%;
+  transform-origin: 72% 30%;
+  animation: sakte-zoom 16s var(--myk) both;
+}
+
+/* Skrim: gjør tekst lesbar over bildet uten å skjule Marianne */
+.helt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8, 17, 27, 0.62) 0%, rgba(8, 17, 27, 0) 20%),
+    linear-gradient(90deg, rgba(8, 17, 27, 0.9) 0%, rgba(8, 17, 27, 0.66) 28%, rgba(8, 17, 27, 0.18) 52%, rgba(8, 17, 27, 0) 64%),
+    linear-gradient(0deg, rgba(8, 17, 27, 1) 0%, rgba(8, 17, 27, 0.55) 18%, rgba(8, 17, 27, 0) 42%);
+}
+
+.helt-innhold {
+  position: relative;
+  width: 100%;
+  max-width: calc(var(--maks) + var(--side) * 2);
+  margin: 0 auto;
+  padding: 140px var(--side) clamp(72px, 13vh, 140px);
+}
+
+.helt-etikett { color: var(--gull-lys); }
+
+.helt-navn {
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  font-size: clamp(3.2rem, 7.6vw, 7.6rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--elfenben);
+  margin: 0 0 clamp(30px, 4.5vh, 48px);
+  text-shadow: 0 2px 30px rgba(8, 17, 27, 0.35);
+}
+.helt-navn span { display: block; }
+.helt-navn span + span { padding-left: 0.62em; }
+
+.helt-prosjekt {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 40px;
+}
+.skrift {
+  font-family: var(--skrift);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 6vw, 5.6rem);
+  line-height: 1;
+  color: var(--gull);
+  padding: 0.1em 0.12em 0 0;
+  text-shadow: 0 0 40px rgba(200, 169, 110, 0.25);
+}
+.helt-prosjekt-tekst {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 22px;
+  border-left: 1px solid var(--gull-svak);
+}
+.helt-prosjekt-tekst .etikett { margin: 0; gap: 0; }
+.helt-prosjekt-tekst .etikett::before { display: none; }
+.helt-prosjekt-navn {
+  font-family: var(--serif-vis);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--elfenben);
+}
+
+.helt-lenker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 36px;
+}
+
+/* Rulleindikator: tynn gullstrek som puster */
+.rull {
+  position: absolute;
+  right: var(--side);
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  width: 44px;
+  height: 96px;
+}
+.rull span {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: rgba(200, 169, 110, 0.2);
+  overflow: hidden;
+}
+.rull span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--gull-lys);
+  animation: rull-strek 2.8s var(--myk) infinite;
+}
+
+/* Inntoning av helten ved innlasting */
+.js .helt-innhold > * {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: tone-inn 1.4s var(--myk) forwards;
+}
+.js .helt-innhold > *:nth-child(1) { animation-delay: 0.25s; }
+.js .helt-innhold > *:nth-child(2) { animation-delay: 0.45s; }
+.js .helt-innhold > *:nth-child(3) { animation-delay: 0.75s; }
+.js .helt-innhold > *:nth-child(4) { animation-delay: 0.95s; }
+
+@keyframes tone-inn {
+  to { opacity: 1; transform: none; }
+}
+@keyframes sakte-zoom {
+  from { transform: scale(1.07); }
+  to { transform: scale(1); }
+}
+@keyframes rull-strek {
+  0% { top: -40%; }
+  100% { top: 100%; }
+}
+
+
+/* ---------- 4 · Sitat ---------- */
+.sitat {
+  position: relative;
+  padding: clamp(120px, 15vw, 220px) 0;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+}
+.sitat-bakgrunn {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+/* Bildet er bredere enn feltet og skjøvet, så Marianne står ute til høyre
+   (ca. 86 % av bredden) og ikke bak sitatet i midten */
+.sitat-bakgrunn {
+  overflow: hidden;
+}
+.sitat-bakgrunn img {
+  position: absolute;
+  top: 0;
+  left: -3.6%;
+  width: 140%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  filter: blur(1.5px) contrast(1.12) brightness(0.8);
+  transform: scale(1.08);
+}
+/* Farger det grå fjordbildet i dyp fjordblått (duotone), så båndet hører til paletten */
+.sitat-bakgrunn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #1a4366;
+  mix-blend-mode: color;
+  opacity: 0.85;
+}
+.sitat-bakgrunn::after {
+  z-index: 2;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, var(--natt) 0%, var(--natt) 4%, rgba(8, 17, 27, 0.25) 32%, rgba(8, 17, 27, 0.25) 68%, var(--fjord) 96%, var(--fjord) 100%),
+    radial-gradient(60% 55% at 50% 50%, rgba(8, 17, 27, 0.45), rgba(8, 17, 27, 0) 100%),
+    rgba(12, 34, 56, 0.34);
+}
+.sitat-innhold {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 var(--side);
+}
+.sitat blockquote { margin: 0; }
+.sitat blockquote p {
+  margin: 0;
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  font-size: clamp(2rem, 4.6vw, 4rem);
+  line-height: 1.14;
+  color: var(--elfenben);
+  text-shadow: 0 2px 28px rgba(8, 17, 27, 0.65);
+  text-wrap: balance;
+}
+.sitat blockquote em {
+  display: block;
+  margin-top: 0.2em;
+  font-style: italic;
+  color: var(--gull-lys);
+}
+
+
+/* ---------- Myk inntoning ved rulling ---------- */
+.js .vis {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 1.2s var(--myk), transform 1.2s var(--myk);
+}
+.js .vis.er-synlig {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Åpningsbildet: svart-hvitt portrett (byttet 24.10) ----------
+   Portrettet har svart studiobakgrunn. På PC står det i full høyde til høyre,
+   med kantene tonet ut i en nesten svart flate, så navnet står fritt til venstre.
+   På mobil og høykant fyller det hele toppen, med ansiktet øverst. */
+.helt {
+  background: radial-gradient(ellipse 60% 80% at 72% 35%, #0b0d10 0%, #040506 60%, #020304 100%);
+}
+
+@media (min-width: 760px) and (orientation: landscape) {
+  .helt-bilde img {
+    position: absolute;
+    top: 0;
+    right: 5vw;
+    width: auto;
+    height: 100%;
+    max-width: 64%;
+    aspect-ratio: 1100 / 1540;
+    object-fit: cover;
+    object-position: 50% 15%;
+    transform-origin: 50% 30%;
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 22%, #000 82%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, #000 26%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 22%, #000 82%, transparent 100%),
+      linear-gradient(0deg, transparent 0%, #000 26%);
+    mask-composite: intersect;
+  }
+}
+
+@media (min-width: 760px) and (max-width: 1199px) and (orientation: landscape) {
+  .helt-bilde img {
+    right: -2vw;
+  }
+}
+
+@media (max-width: 759px), (orientation: portrait) {
+  .helt-bilde img {
+    object-position: 46% 12%;
+    transform-origin: 46% 25%;
+  }
+}
+
+/* Lenken «Spør om pris og ledige datoer» i teksten om konsertprogrammene */
+.seksjon-ingress a {
+  color: var(--gull-lys);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Intro (vises når siden åpnes) ----------
+   Bocelli-stil: midnattsblått, navnet i klassisk serif, en tynn champagnegull
+   strek med rute i midten (som ornamentet ved sitatet) og «Offisiell nettside». */
+.apning {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 46%, rgba(200, 169, 110, 0.08), transparent 70%),
+    var(--natt);
+  animation: apning-ut 0.9s ease 2.4s forwards;
+}
+
+.apning-ferdig .apning {
+  display: none;
+}
+
+.apning-indre {
+  width: 100%;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.apning-navn {
+  font-family: var(--serif-vis);
+  font-weight: 300;
+  font-size: clamp(30px, 4.6vw, 58px);
+  letter-spacing: 0.06em;
+  color: var(--elfenben);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: apning-inn 1.1s ease 0.15s forwards;
+}
+
+.apning-ornament {
+  position: relative;
+  display: block;
+  width: min(300px, 64%);
+  height: 9px;
+  margin: 26px auto 22px;
+  transform: scaleX(0);
+  animation: apning-strek 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.5s forwards;
+}
+.apning-ornament::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gull) 25%, var(--gull) 75%, transparent);
+}
+.apning-ornament::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--gull);
+  background: var(--natt);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.apning-under {
+  font-family: var(--grotesk);
+  font-weight: 400;
+  font-size: clamp(11px, 1vw, 13px);
+  letter-spacing: 0.34em;
+  /* luften etter siste bokstav veies opp, så teksten står midt på */
+  padding-left: 0.34em;
+  text-transform: uppercase;
+  color: var(--gull-lys);
+  opacity: 0;
+  animation: apning-inn 1s ease 1.05s forwards;
+}
+
+@keyframes apning-inn {
+  to { opacity: 1; transform: none; }
+}
+@keyframes apning-strek {
+  to { transform: scaleX(1); }
+}
+@keyframes apning-ut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Åpningsbildet og teksten starter først når introen er tonet ut */
+.js.med-apning .helt-bilde img { animation-delay: 2.5s; }
+.js.med-apning .helt-innhold > *:nth-child(1) { animation-delay: 2.85s; }
+.js.med-apning .helt-innhold > *:nth-child(2) { animation-delay: 3.05s; }
+.js.med-apning .helt-innhold > *:nth-child(3) { animation-delay: 3.35s; }
+.js.med-apning .helt-innhold > *:nth-child(4) { animation-delay: 3.55s; }
+
+/* Redusert bevegelse: ingen glidning, bare en kort, rolig visning */
+@media (prefers-reduced-motion: reduce) {
+  .apning {
+    animation: apning-ut 0.4s ease 1.2s forwards;
+  }
+  .apning-navn,
+  .apning-under {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .apning-ornament {
+    transform: none;
+    animation: none;
+  }
+}
+/* =====================================================================
+   Skog og mose-seksjonene i blått, svart, hvitt og gull
+   ===================================================================== */
+
+/* Etiketter i gull */
+.eyebrow,
+.section-label,
+.contact-label {
+  font-family: var(--grotesk);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.32em;
+  color: var(--gull);
+}
+.section-subtitle { color: var(--tekst-svak); }
+
+/* Knapper: tynn gullkant, gull ved hover. Hovedknappen er fylt gull. */
+.button,
+.upcoming-button {
+  border-radius: 0;
+  border: 1px solid var(--gull-svak);
+  background: transparent;
+  color: var(--elfenben);
+  font-family: var(--grotesk);
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  box-shadow: none;
+}
+.button.primary,
+.upcoming-card .upcoming-button {
+  background: var(--gull);
+  border-color: var(--gull);
+  color: var(--natt);
+}
+.button:hover,
+.upcoming-button:hover,
+.upcoming-actions .upcoming-button:hover {
+  background: var(--gull-lys);
+  border-color: var(--gull-lys);
+  color: var(--natt);
+  box-shadow: none;
+}
+.upcoming-actions .upcoming-button {
+  background: transparent;
+  color: var(--elfenben);
+  border-color: var(--gull-svak);
+}
+
+/* Kommende konserter */
+.upcoming {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 0%, rgba(200, 169, 110, 0.06), transparent 70%),
+    var(--natt);
+}
+.upcoming-card {
+  background: var(--fjord-lys);
+  border: 1px solid var(--linje);
+  border-radius: 0;
+}
+.upcoming-date {
+  border-radius: 0;
+  background: var(--natt);
+  border: 1px solid var(--linje);
+  box-shadow: none;
+}
+.upcoming-month {
+  background: var(--gull);
+  color: var(--natt);
+  font-family: var(--grotesk);
+  font-weight: 500;
+}
+.upcoming-day {
+  font-family: var(--serif-vis);
+  font-weight: 400;
+  color: var(--elfenben);
+}
+.upcoming-weekday,
+.upcoming-card p { color: var(--tekst-svak); }
+
+/* Om Marianne */
+.intro { background: var(--fjord); }
+.intro-text {
+  color: var(--tekst);
+  font-family: "EB Garamond", Garamond, Georgia, serif;
+  font-size: 1.15rem;
+}
+
+/* Konsertprogrammene */
+.aktuelt {
+  background:
+    radial-gradient(ellipse 60% 50% at 0% 0%, rgba(26, 67, 102, 0.35), transparent 70%),
+    var(--natt);
+}
+.program-card {
+  background: var(--fjord-lys);
+  border: 1px solid var(--linje-svak);
+  border-radius: 0;
+}
+.program-card img { background: var(--kull); }
+.program-card-text { color: var(--tekst-svak); }
+.program-card-more { color: var(--gull); font-family: var(--grotesk); font-weight: 400; }
+.program-card:focus-visible { outline-color: var(--gull-lys); }
+
+/* Sitatet (fra Klassisk eleganse): overgangene tones mot nabofargene */
+.sitat-bakgrunn::after {
+  background:
+    linear-gradient(180deg, var(--natt) 0%, var(--natt) 4%, rgba(8, 17, 27, 0.25) 32%, rgba(8, 17, 27, 0.25) 68%, var(--fjord) 96%, var(--fjord) 100%),
+    radial-gradient(60% 55% at 50% 50%, rgba(8, 17, 27, 0.45), rgba(8, 17, 27, 0) 100%),
+    rgba(12, 34, 56, 0.34);
+}
+.sitat .ornament { margin-bottom: 44px; }
+
+/* Hør Marianne */
+.music-section { background: var(--fjord); }
+.album-card img {
+  background: var(--kull);
+  box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.9);
+}
+.album-card h3 { color: var(--gull); font-family: var(--grotesk); font-weight: 400; }
+.album-card p { color: var(--elfenben); font-family: var(--serif-vis); }
+.listen-link {
+  color: var(--elfenben);
+  font-family: var(--grotesk);
+  font-weight: 400;
+  border-bottom-color: var(--gull-svak);
+}
+.listen-link:hover { color: var(--gull-lys); border-color: var(--gull-lys); }
+
+/* Konsertlisten */
+.concerts { background: var(--natt); }
+.concerts-heading h2 span { color: var(--gull); font-family: var(--grotesk); font-weight: 400; }
+.event-date-box { color: var(--elfenben); }
+.event-date-box span { font-family: var(--serif-vis); }
+.event-date-box small { color: var(--gull); font-family: var(--grotesk); }
+.event-info h3 { color: var(--elfenben); font-family: var(--grotesk); font-weight: 500; }
+.event-info p { color: var(--tekst-svak); }
+.event-link {
+  color: var(--elfenben);
+  font-family: var(--grotesk);
+  font-weight: 400;
+  border-bottom-color: var(--gull-svak);
+}
+.event-link:hover { color: var(--gull-lys); }
+
+/* Kontakt: fjordbildet tones inn i blått (samme duotone som sitatet) */
+.contact {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(26, 67, 102, 0.35), transparent 45%),
+    linear-gradient(180deg, var(--fjord) 0%, var(--natt) 100%);
+}
+.contact::before {
+  mix-blend-mode: luminosity;
+  opacity: 0.22;
+  filter: brightness(0.9) contrast(1.05) saturate(0);
+}
+.contact-side p,
+.contact-main p { color: var(--tekst-svak); }
+.contact-row span { color: var(--gull); font-family: var(--grotesk); font-weight: 400; }
+.contact-row a,
+.contact-row strong { color: var(--elfenben); font-family: var(--serif-vis); font-size: 1.25rem; }
+.contact-row a:hover { color: var(--gull-lys); }
+
+/* Bunn */
+footer {
+  background: #050b12;
+  border-top: 1px solid var(--linje);
+  color: var(--tekst-svak);
+}
+.footer-inner a { border-bottom-color: var(--gull-svak); }
+.footer-inner a:hover { color: var(--gull-lys); border-color: var(--gull-lys); }
+
+/* =====================================================================
+   Skjermbredder for toppfeltet og åpningsbildet (som Klassisk eleganse)
+   ===================================================================== */
+@media (max-width: 1080px) {
+  .hovednav { display: none; }
+  .menyknapp { display: inline-flex; }
+  html:not(.js) .hovednav { display: flex; flex-wrap: wrap; justify-content: flex-end; }
+  html:not(.js) .menyknapp { display: none; }
+}
+
+@media (max-width: 640px) {
+  .topp { padding-top: 16px; padding-bottom: 16px; }
+  .ordmerke { font-size: 12.5px; letter-spacing: 0.22em; }
+  .helt::before {
+    background:
+      linear-gradient(180deg, rgba(8, 17, 27, 0.7) 0%, rgba(8, 17, 27, 0) 18%),
+      linear-gradient(0deg, rgba(8, 17, 27, 1) 0%, rgba(8, 17, 27, 0.9) 30%, rgba(8, 17, 27, 0.62) 50%, rgba(8, 17, 27, 0.18) 62%, rgba(8, 17, 27, 0) 70%);
+  }
+  .helt-innhold { padding-bottom: 64px; }
+  .helt-navn { font-size: clamp(3rem, 14.5vw, 4.4rem); margin-bottom: 26px; }
+  .helt-navn span + span { padding-left: 0.4em; }
+  .helt-lenker { gap: 8px 28px; }
+  .rull { display: none; }
+  .etikett { font-size: 10px; letter-spacing: 0.28em; gap: 12px; }
+  .etikett::before { width: 26px; }
+  .sitat { padding: 120px 0; }
+  .sitat blockquote p { font-size: clamp(2rem, 9vw, 2.6rem); }
+}
+
+@media (max-width: 360px) {
+  .ordmerke { font-size: 11.5px; letter-spacing: 0.16em; }
+  .menyknapp-tekst { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .vis { opacity: 1; transform: none; transition: none; }
+  .js .helt-innhold > * { opacity: 1; transform: none; animation: none; }
+  .helt-bilde img { animation: none; }
+  .rull span::after { display: none; }
+}
