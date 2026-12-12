@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fant ikke siden | Marianne Juvik Sæbø</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <meta name="theme-color" content="#08111b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Absolutte stier (/...) fordi denne siden vises på alle adresser som ikke finnes, også i undermapper -->
+  <style>
+    :root {
+      --natt: #08111b;
+      --gull: #c8a96e;
+      --gull-lys: #e4cf9f;
+      --linje: rgba(200, 169, 110, 0.26);
+      --elfenben: #f2ece1;
+      --tekst: rgba(242, 236, 225, 0.84);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem clamp(20px, 5.2vw, 80px);
+      background: radial-gradient(ellipse at 50% 30%, #122134 0%, var(--natt) 70%);
+      color: var(--tekst);
+      font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+      text-align: center;
+    }
+    .navn {
+      font-family: "Jost", Arial, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--elfenben);
+      text-decoration: none;
+      margin-bottom: 3.5rem;
+    }
+    .strek { width: 48px; height: 1px; background: var(--gull); margin: 0 auto 1.6rem; }
+    h1 {
+      font-family: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      line-height: 1.1;
+      color: var(--elfenben);
+      margin: 0 0 1.2rem;
+    }
+    p { max-width: 34rem; margin: 0 auto 2.4rem; line-height: 1.7; font-size: 1.05rem; }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.4rem;
+    }
+    nav a {
+      color: var(--gull-lys);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--linje);
+      padding-bottom: 0.3rem;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--elfenben); border-color: var(--gull); }
+    .knapp {
+      display: inline-block;
+      margin-bottom: 2.6rem;
+      padding: 0.95rem 2rem;
+      border: 1px solid var(--gull);
+      color: var(--elfenben);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+    .knapp:hover, .knapp:focus-visible { background: var(--gull); color: var(--natt); }
+    footer { margin-top: 4rem; font-size: 0.85rem; opacity: 0.7; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <a class="navn" href="/">Marianne Juvik Sæbø</a>
+  <main>
+    <div class="strek" aria-hidden="true"></div>
+    <h1>Fant ikke siden</h1>
+    <p>Nettsiden er fornyet, og denne adressen finnes ikke lenger. Du finner alt om konserter, konsertprogram og booking på forsiden.</p>
+    <a class="knapp" href="/">Til forsiden</a>
+    <nav aria-label="Snarveier">
+      <ul>
+        <li><a href="/om-marianne.html">Om Marianne</a></li>
+        <li><a href="/prosjekter.html">Konsertprogram</a></li>
+        <li><a href="/alfr.html">ÁLFR</a></li>
+        <li><a href="/#booking">Booking</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer>
+    958 06 860 · <a href="mailto:mail@marianne.no">mail@marianne.no</a>
+  </footer>
+</body>
+</html>

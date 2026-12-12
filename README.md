@@ -17,3 +17,7 @@ Hentet ut fra designforslagene i `nordlyskonsert-forslag-3` (forslag C, `index-b
 - `i18n.js`, `lang-*.js` – oversettelser (engelsk, tysk, fransk, spansk)
 - `effects.js` – små animasjoner
 - `images/`, `nye-bilder/`, `media/` – bilder, lyd og video
+- `404.html` – «Fant ikke siden» (vises for alle adresser som ikke finnes; bruker derfor absolutte stier)
+- `home/`, `contact/`, `author/`, `category/`, `prosjekter/`, `alfr-i-kipo-pa-askoy-lordag-19-sep/` – videresendinger
+  fra adressene på den gamle WordPress-siden (før desember 2026) til de nye sidene
+- `CNAME` – kobler siden til marianne.no
