@@ -2,6 +2,8 @@
 
 Nettsiden til Marianne Juvik Sæbø i designet «Skog og mose – i blått og gull».
 
+Publiseres på https://marianne.no (GitHub Pages, domenet ligger hos Webhuset; fila `CNAME` kobler domenet til siden).
+
 Hentet ut fra designforslagene i `nordlyskonsert-forslag-3` (forslag C, `index-b.html`)
 12.12.2026. Her ligger bare det denne siden trenger; de andre forslagene er ikke med.
 
