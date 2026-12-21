@@ -80,11 +80,3 @@
     synlige.forEach(function (el) { observator.observe(el); });
   }
 })();
-
-/* Påmelding til nyhetsbrev nederst på alle sidene (se nyhetsbrev.js) */
-(function () {
-  var s = document.createElement("script");
-  s.src = "nyhetsbrev.js?v=20261221a";
-  s.defer = true;
-  document.body.appendChild(s);
-})();
