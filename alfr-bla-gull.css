@@ -197,7 +197,8 @@ h1,
       linear-gradient(to bottom, rgba(8, 17, 27, 0.02) 0%, rgba(8, 17, 27, 0) 45%, rgba(8, 17, 27, 0.8) 76%, var(--natt) 92%),
       var(--hero-img);
     background-size: cover;
-    background-position: center top;
+    /* 74 %: Marianne står til høyre i bildet, så hun skal være helt med på mobil */
+    background-position: 74% top;
   }
   .hero-panel { background: none; }
 }
